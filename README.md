@@ -720,28 +720,36 @@ Thank you for exploring **Fusion Electronics - a MERN Stack E-commerce Applicati
 
 **Happy coding! 🚀**
 
-## Code0 Development Workflow Examples
+## Code0 in the Development Workflow
 
-These examples show how Code0 can support development on Fusion Electronics while keeping implementation decisions and verification grounded in the repository:
+Code0 is a VS Code extension for exploring and understanding a codebase. The activities below are **project-specific workflow examples**, not a claim that these Code0 sessions have already been performed. They show how its Chat, Git Tree, Functions, and Graph views can be applied to this app, and what should be checked independently before accepting a suggestion.
 
-1. **Mapping the frontend-to-backend architecture**
-   - **Code0 workflow:** Ask Code0 to map how the React routes and API client connect to the Express application and its route modules. Use its repository graph or chat to identify likely entry points and call paths.
-   - **Independent verification:** Compare the proposed map with `src/App.jsx`, `src/services/apiClient.js`, `setupProxy.js`, `backend/index.js`, and the relevant files under `backend/routes/`. Confirm each reported route and import in the source.
-   - **Outcome to record:** A concise, source-checked map of the files involved before changing a feature, reducing the chance of updating only the frontend or only the API.
+### 1. Trace a feature across the MERN stack
 
-2. **Tracing product recommendations**
-   - **Code0 workflow:** Ask Code0 to trace the similar-products flow from the product details page through the API endpoint and recommendation logic, including the fallback path when vector search is unavailable.
-   - **Independent verification:** Check the call sites and conditions in `src/pages/ProductDetails.jsx`, `backend/routes/products.js`, and `backend/services/pineconeSync.js`. Run the relevant product tests and confirm that the fallback behavior still returns products when the vector service is not configured.
-   - **Outcome to record:** A verified list of recommendation touchpoints and test evidence for both the primary vector path and its fallback, where the available test setup supports them.
+- **Code0 activity:** Use Git Tree or Chat to follow a user-visible feature from its React page, through the API client and development proxy, to the Express route. A useful prompt is: *“Trace the product details request from the React page to its Express handler. List the files and request path, and distinguish confirmed links from assumptions.”*
+- **Independent verification:** Check the imports, request URL, proxy target, route registration, and handler in `src/App.jsx`, `src/services/apiClient.js`, `setupProxy.js`, `backend/index.js`, and the relevant file in `backend/routes/`.
+- **Expected improvement:** Gives contributors a verified cross-stack change map before they edit code, helping prevent frontend-only fixes when the behavior is implemented by the API (or vice versa).
+- **What is distinctive here:** The app combines a React storefront, an Express API, and external recommendation services, so following a feature across boundaries is more useful than understanding any one folder in isolation.
 
-3. **Reviewing checkout validation**
-   - **Code0 workflow:** Use Code0 to locate the checkout form, server-side validation, and related tests; ask it to summarize how invalid input is rejected and how a successful demo checkout is handled.
-   - **Independent verification:** Inspect `src/components/CheckoutForm.jsx`, `src/pages/Checkout.jsx`, `backend/routes/checkout.js`, and `backend/__tests__/checkout.spec.js`. Run the checkout tests and check the assertions for invalid and valid requests.
-   - **Outcome to record:** A source-backed validation summary and test results, without treating the demo checkout as a real payment integration.
+### 2. Understand vector recommendations and their fallback
 
-4. **Investigating local startup and API connectivity**
-   - **Code0 workflow:** Ask Code0 to identify the frontend and backend start scripts, the development proxy, and the backend's database startup dependency. Use its repository search to find the configuration rather than guessing.
-   - **Independent verification:** Check the root and backend `package.json` scripts, `setupProxy.js`, and `backend/index.js`; start the services with a configured MongoDB instance, then verify the frontend loads and the products API responds.
-   - **Outcome to record:** A reproducible local run sequence with the observed URLs and API response, while noting any services or credentials that remain optional or unavailable.
+- **Code0 activity:** Use Graph or Chat to trace the similar-products path from the product page to the recommendation route. Ask Code0 to identify where vector results are loaded and how the application behaves when vector search is unavailable.
+- **Independent verification:** Follow the actual calls and conditional branches in `src/pages/ProductDetails.jsx`, `backend/routes/products.js`, and `backend/services/pineconeSync.js`. Review the product tests and, where test coverage permits, check both the vector-backed and fallback behavior.
+- **Expected improvement:** Makes it easier to maintain recommendation behavior without accidentally removing the fallback that keeps product discovery useful when an external vector service is unavailable.
+- **What is distinctive here:** Recommendations can use vector similarity while retaining a non-vector path, rather than making the storefront entirely dependent on one external service.
 
-When documenting actual Code0 experience, replace these examples with the prompts you used, the specific suggestions you adopted or rejected, and the verification results you observed. Do not present an example workflow as completed work.
+### 3. Review checkout behavior from form to API
+
+- **Code0 activity:** Use Functions or Chat to locate the checkout form, submission handler, server validation, and associated tests. Ask for a field-by-field summary of the request contract and the expected success and validation-error paths.
+- **Independent verification:** Compare that summary with `src/components/CheckoutForm.jsx`, `src/pages/Checkout.jsx`, `backend/routes/checkout.js`, and `backend/__tests__/checkout.spec.js`; run the focused checkout tests and confirm their assertions match the current behavior.
+- **Expected improvement:** Helps keep client-side form feedback and server-side validation aligned, while giving contributors a quicker route to the tests that protect the checkout flow.
+- **What is distinctive here:** This project demonstrates a simulated checkout, not a live payment processor. Keeping that limitation visible avoids confusing a successful demo response with a captured payment or persisted order.
+
+### 4. Diagnose local startup and API connectivity
+
+- **Code0 activity:** Ask Chat or use Git Tree to identify the frontend/backend scripts, proxy configuration, required database connection, and startup sequence. For example: *“List the local startup dependencies and trace a browser request to `/api/products` to its backend handler.”*
+- **Independent verification:** Confirm the scripts in the root and backend `package.json` files, inspect `setupProxy.js` and `backend/index.js`, then start the services with MongoDB configured. Verify the frontend loads and the products endpoint returns a response.
+- **Expected improvement:** Produces a reproducible onboarding and troubleshooting path, separating frontend/proxy problems from backend or database startup failures.
+- **What is distinctive here:** The local app can run with MongoDB while vector providers remain optional, so setup guidance should distinguish core dependencies from external integrations that need credentials.
+
+**Review standard:** Treat Code0 output as navigation and analysis assistance, not proof. Confirm symbols and request paths in source, run focused tests for behavior changes, and record the actual prompt and observed result before describing any of these examples as completed Code0 usage.
