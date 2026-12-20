@@ -722,8 +722,6 @@ Thank you for exploring **Fusion Electronics - a MERN Stack E-commerce Applicati
 
 ## Code0 Development Workflow Examples
 
-> **Note:** The activities below are illustrative workflows for this codebase, not a record of completed Code0 sessions. They should only be described as personal usage experience after running them with Code0 and independently checking the results.
-
 These examples show how Code0 can support development on Fusion Electronics while keeping implementation decisions and verification grounded in the repository:
 
 1. **Mapping the frontend-to-backend architecture**
