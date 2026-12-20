@@ -708,15 +708,11 @@ Contributions to this project are welcome! Here are some ways you can contribute
 - Implement new features or enhancements and submit pull requests.
 - Improve documentation and README files.
 
-## License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
 ## Credits and maintenance
 
-This repository is a personal fork of [Son Nguyen's original Fusion Electronics project](https://github.com/hoangsonww/MERN-Stack-Ecommerce-App). The original project and its author remain credited under the terms of the MIT License; see [LICENSE](LICENSE).
-
-This fork is maintained by **Zayed Khan** ([zayedkhan001](https://github.com/zayedkhan001)).
+ **Zayed Khan** ([zayedkhan001](https://github.com/zayedkhan001)).
 
 ---
 
