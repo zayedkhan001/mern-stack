@@ -39,7 +39,7 @@ It also aims to provide a comprehensive example of building a modern e-commerce 
 16. [GitHub Actions & CI/CD](#github-actions--cicd)
 17. [Contributing](#contributing)
 18. [License](#license)
-19. [Creator](#creator)
+19. [Credits and maintenance](#credits-and-maintenance)
 
 ## Introduction
 
@@ -456,8 +456,8 @@ Before running this project, ensure you have the following installed:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/hoangsonww/MERN-Stack-Ecommerce-App.git
-   cd MERN-Stack-Ecommerce-App  # Fix the path if necessary
+   git clone https://github.com/zayedkhan001/mern-stack.git
+   cd mern-stack
    ```
 
 2. Install project dependencies:
@@ -712,12 +712,11 @@ Contributions to this project are welcome! Here are some ways you can contribute
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
-## Creator
+## Credits and maintenance
 
-Fusion Electronics was created with ❤️ by:
+This repository is a personal fork of [Son Nguyen's original Fusion Electronics project](https://github.com/hoangsonww/MERN-Stack-Ecommerce-App). The original project and its author remain credited under the terms of the MIT License; see [LICENSE](LICENSE).
 
-- **Son Nguyen** - [hoangsonww](https://github.com/hoangsonww)
-- **Email:** [hoangson091104@gmail.com](mailto:hoangson091104@gmail.com).
+This fork is maintained by **Zayed Khan** ([zayedkhan001](https://github.com/zayedkhan001)).
 
 ---
 
